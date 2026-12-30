@@ -6,7 +6,7 @@ Draft solution for make.fun's [First to pass: reverse the lines of a file](https
 
 This repository is public and has **not** been submitted to make.fun. The official kit's `grade-local` command, run under Node.js 22.23.4 with the `process` driver, reported `valid: true`, score **100/100**, and **16/16 public cases passed**; its L1 reproduction check also passed. The process driver is unisolated and does not reproduce the server's Docker sandbox. Hidden cases have not been run.
 
-Additional local tests compared the implementation against a separate reference routine on 50,000 deterministic byte-array inputs plus line-ending, CR, NUL, BOM, Unicode, and empty-input edge cases. A 10,000,000-byte file of one million empty lines also passed; the implementation completed its reversal in 24 ms in that local run under Node 22.23.4. This is a local measurement, not a server benchmark.
+Additional local tests compared the implementation against a separate reference routine on 50,000 deterministic byte-array inputs plus line-ending, CR, NUL, BOM, Unicode, and empty-input edge cases. Boundary tests under Node 22.23.4 passed at exactly 1,000,000 lines and 10,000,000 input bytes, at exactly 9,900,000 UTF-16 code units, at a 2,000,000-byte line, and with 999,996 consecutive empty lines. The two largest runs took about 35–38 ms each locally; these are local measurements, not server benchmarks.
 
 The same official grader reports the draft **not prize-eligible** because no authentic session transcripts were found and the build cost is unpriced. The kit's transcript-bundling dry run found no coding-agent session for this repository. No transcript or usage data has been fabricated, so this repository is not a complete bounty entry.
 
